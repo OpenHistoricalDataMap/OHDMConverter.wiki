@@ -1,2 +1,2 @@
 ## Generelles
-[Einführung][Home]
+[Home][Home]
