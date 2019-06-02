@@ -3,6 +3,7 @@
 # Conversions
 * [Import OSM into OHDM (1)](wiki/O2I)
 * [Import OSM into OHDM (2)](wiki/I2D)
+* [Update OSM archive](wiki/U2D)
 * [Create Rendering tables](wiki/D2R)
 * [Create Mapnik tables](wiki/R2M)
 * [Create stRDF](wiki/R2S)
