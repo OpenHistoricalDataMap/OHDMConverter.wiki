@@ -1,9 +1,16 @@
+* [Home](wiki/Home)
+
 # Conversions
-* [Import OSM into OHDM/Intermediate](wiki/O2I)
-* [Import Intermediate into OHDM](wiki/I2D)
-* [Export OHDM to Rendering tables](wiki/D2R)
-* [Convert Rendering tables to Mapnik rendering tables](wiki/R2M)
-* [Convert Rendering tables to stRDF](wiki/R2S)
-* [Convert Rendering tables to OSM files](wiki/R2O)
+* [Import OSM into OHDM (1)](wiki/O2I)
+* [Import OSM into OHDM (2)](wiki/I2D)
+* [Create Rendering tables](wiki/D2R)
+* [Create Mapnik tables](wiki/R2M)
+* [Create stRDF](wiki/R2S)
+* [Create (historic) OSM files](wiki/R2O)
 
 # Data structures
+* [Intermediate DB](wiki/Home)
+* [OHDM DB](wiki/Home)
+* [Rendering DB](wiki/Home)
+* [Mapnik DB](wiki/Home)
+* [Spatial Temporal RDF](wiki/Home)
