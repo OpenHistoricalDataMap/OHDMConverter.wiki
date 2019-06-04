@@ -68,8 +68,8 @@ valid combinations:
 
 ### Examples
 <table>
-<tr><td>-o planet.osm -i db_inter.txt -d db_ohdm.txt -r db_rendering</td></tr>
-<tr><td>-o ohdm_extracted.osm -r db_rendering.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))" -t "2016-12-31""</td></tr>
-<tr><td>-r db_rendering.txt -s stRDF.out.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))"</td></tr>
+<tr><td>java -jar OSM_Importer_Updater.jar -o planet.osm -i db_inter.txt -d db_ohdm.txt -r db_rendering</td></tr>
+<tr><td>java -jar OSM_Importer_Updater.jar -o ohdm_extracted.osm -r db_rendering.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))" -t "2016-12-31""</td></tr>
+<tr><td>java -jar OSM_Importer_Updater.jar -r db_rendering.txt -s stRDF.out.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))"</td></tr>
 </table>
 
