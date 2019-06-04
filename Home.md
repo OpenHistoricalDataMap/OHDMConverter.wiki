@@ -10,7 +10,7 @@ We work on a web import application.
 OHDM provides several output formats:
 * OSM files. OHDM can produce an OSM file for a given date and a given region on earth.
 Those files can be e.g. used for offline viewers.
-* stRDF files. Spatial temporal RDF is anm extension of RDF supporting geometries.
+* stRDF files. Spatial temporal RDF is an extension of RDF which supports geometries.
 * Mapnik: OHDM can produce the same files as osm2psql which are used e.g by mapnik. 
 Those files have two additional date columns (since, until) declaring validaty of the objects.
 There is a patched Mapnik which understands both columns and can produce time sensitiv maps.
