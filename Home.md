@@ -22,12 +22,14 @@ this program.
 * -o [file name] defines osm file name. This can either be an input or output file
 * -i [parameter file name] defines name of a parameter file
 This paramater file has the following structure:
+<pre><code>
 servername:your_server_dns_name_or_ip_address
 portnumber:port_number
 username:a_user_name_with_appropriate_rights
 pwd:user_passwort
 dbname:database_name
 schema:schema_for_intermediate_database
+</code></pre>
 
 **Note: In this version: all databases MUST be located on the same database server**
 
