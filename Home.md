@@ -19,7 +19,16 @@ The transformation of all those structures are done by a [Java program](https://
 this program.
 
 ##Parameters
-* -o: 
+* -o [file name] defines osm file name. This can either be an input or output file
+* -i [parameter file name] defines name of a parameter file
+This paramater file has the following structure:
+servername:your_server_dns_name_or_ip_address
+portnumber:port_number
+username:a_user_name_with_appropriate_rights
+pwd:user_passwort
+dbname:database_name
+schema:schema_for_intermediate_database
 
+**Note: In this version: all databases MUST be located on the same database server**
 
 
