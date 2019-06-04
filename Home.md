@@ -20,7 +20,8 @@ this program.
 
 ##Parameters
 * -o [file name] defines osm file name. This can either be an input or output file
-* -i [parameter file name] defines name of a parameter file
+* -i [parameter file name] defines name of a parameter file which describes the intermediate database
+
 This paramater file has the following structure:
 <pre><code>
 servername:your_server_dns_name_or_ip_address
@@ -33,4 +34,33 @@ schema:schema_for_intermediate_database
 
 **Note: In this version: all databases MUST be located on the same database server**
 
+* -u [parameter file name] declares update database
+* -o [parameter file name] declares OHDM database
+* -r [parameter file name] declares OHDM rendering database
+Parameter file requires an additional line:
+<pre><code>
+..
+renderoutput:[generic | all | v1]
+</code></pre>
+* generic produces tables for each map feature
+* all and v1 are map versions of OHDM which should be described somewhere else (sorry, working on it)
+just try - no harm will be done, a few tables are created
 
+* -m [parameter file name] declares OHDM mapnik database
+* -p [WKT-Polygon-String] an EPSG 4326 polygon described in well-known-text-format
+* -t [Date-String] a date string line "2117-12-11"
+
+##Parameter combinations and actions
+Combinations of parameters produce different actions. Here is an overview on all 
+valid combinations:
+
+<table>
+<tr><td>Parameters</td><td>Action</td></tr>
+<tr><td>-o -i</td><td>Imports an OSM file into intermediate database</td></tr>
+<tr><td>-i -d</td><td>Drops, recreates OHDM database and fills with data from intermediate database (can be very time consuming)</td></tr>
+<tr><td>-o -i -d</td><td>combination: sets up a fresh OHDM database from an OSM file</td></tr>
+<tr><td>-o -i -u -d</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-o -i -u</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-d -r</td><td>creates rendering tables from OHDM </td></tr>
+<tr><td>-r -m</td><td>creates mapnik (osm2psql) compatible tables from OHDM rendering tables</td></tr>
+<tr><td>-r -p -t</td><td>creates an OSM file containing data which are valid at given date and within given polygon</td></tr>
+<tr><td>-r -s -p</td><td>creates an stRDF file containing data which are valid within given polygon</td></tr>
+</table>
