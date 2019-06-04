@@ -1,6 +1,4 @@
 # Overview
-This tool is the _osm2pgsql_ of OHDM but a bit more complex, though.
-
 OHDM uses several databases can create a number of export formats.
 Here is an overview:
 
