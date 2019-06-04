@@ -60,7 +60,7 @@ valid combinations:
 <tr><td>-o -i</td><td>Imports an OSM file into intermediate database</td></tr>
 <tr><td>-i -d</td><td>Drops, recreates OHDM database and fills with data from intermediate database (can be very time consuming)</td></tr>
 <tr><td>-o -i -d</td><td>combination: sets up a fresh OHDM database from an OSM file</td></tr>
-<tr><td>-o -i -u -d</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-o -i -u</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-d -r</td><td>creates rendering tables from OHDM </td></tr>
+<tr><td>-o -i -u -d</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-d -r</td><td>creates rendering tables from OHDM </td></tr>
 <tr><td>-r -m</td><td>creates mapnik (osm2psql) compatible tables from OHDM rendering tables</td></tr>
 <tr><td>-r -p -t -o</td><td>creates an OSM file containing data which are valid at given date and within given polygon. Note: Parameter -o declares an output file. This file is created / overwritten.</td></tr>
 <tr><td>-r -p -s</td><td>creates an stRDF file containing data which are valid within given polygon</td></tr>
