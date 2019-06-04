@@ -47,7 +47,7 @@ renderoutput:[generic | all | v1]
 just try - no harm will be done, a few tables are created
 
 * -m [parameter file name] declares OHDM mapnik database
-* -p [WKT-Polygon-String] an EPSG 4326 polygon described in well-known-text-format
+* -p [WKT-Polygon-String] an EPSG 4326 polygon described in well-known-text-format (like "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))")
 * -t [Date-String] a date string line "2117-12-11"
 * -s [filename] stRDF output file name. Note: that file is created / overwritten.
 
@@ -65,3 +65,11 @@ valid combinations:
 <tr><td>-r -p -t -o</td><td>creates an OSM file containing data which are valid at given date and within given polygon. Note: Parameter -o declares an output file. This file is created / overwritten.</td></tr>
 <tr><td>-r -p -s</td><td>creates an stRDF file containing data which are valid within given polygon</td></tr>
 </table>
+
+### Examples
+<table>
+<tr><td>-o planet.osm -i db_inter.txt -d db_ohdm.txt -r db_rendering</td></tr>
+<tr><td>-o ohdm_extracted.osm -r db_rendering.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))" -t "2016-12-31""</td></tr>
+<tr><td>-r db_rendering.txt -s stRDF.out.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))"</td></tr>
+</table>
+
