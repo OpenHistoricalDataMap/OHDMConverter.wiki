@@ -48,7 +48,7 @@ just try - no harm will be done, a few tables are created
 
 * -m [parameter file name] declares OHDM mapnik database
 * -p [WKT-Polygon-String] an EPSG 4326 polygon described in well-known-text-format (like "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))")
-* -t [Date-String] a date string line "2117-12-11"
+* -t [Date-String] a date string like "2117-12-11" (quite an interesting date btw.)
 * -s [filename] stRDF output file name. Note: that file is created / overwritten.
 
 ##Parameter combinations and actions
