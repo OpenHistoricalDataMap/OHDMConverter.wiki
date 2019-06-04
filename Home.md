@@ -18,7 +18,8 @@ There is a patched Mapnik which understands both columns and can produce time se
 The transformation of all those structures are done by a [Java program](https://github.com/OpenHistoricalDataMap/OSMImportUpdate). It is recommended to use the jar. The rest of this section explains the parameters of
 this program.
 
-[TODO]
+##Parameters
+* -o: 
 
 
 
