@@ -23,8 +23,7 @@ this program.
 * -i [parameter file name] defines name of a parameter file which describes the intermediate database
 
 This paramater file has the following structure:
-<pre><code>
-servername:your_server_dns_name_or_ip_address
+<pre><code>servername:your_server_dns_name_or_ip_address
 portnumber:port_number
 username:a_user_name_with_appropriate_rights
 pwd:user_passwort
