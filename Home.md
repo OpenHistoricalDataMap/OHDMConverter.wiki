@@ -49,6 +49,7 @@ just try - no harm will be done, a few tables are created
 * -m [parameter file name] declares OHDM mapnik database
 * -p [WKT-Polygon-String] an EPSG 4326 polygon described in well-known-text-format
 * -t [Date-String] a date string line "2117-12-11"
+* -s [filename] stRDF output file name. Note: that file is created / overwritten.
 
 ##Parameter combinations and actions
 Combinations of parameters produce different actions. Here is an overview on all 
@@ -61,6 +62,6 @@ valid combinations:
 <tr><td>-o -i -d</td><td>combination: sets up a fresh OHDM database from an OSM file</td></tr>
 <tr><td>-o -i -u -d</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-o -i -u</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-d -r</td><td>creates rendering tables from OHDM </td></tr>
 <tr><td>-r -m</td><td>creates mapnik (osm2psql) compatible tables from OHDM rendering tables</td></tr>
-<tr><td>-r -p -t</td><td>creates an OSM file containing data which are valid at given date and within given polygon</td></tr>
-<tr><td>-r -s -p</td><td>creates an stRDF file containing data which are valid within given polygon</td></tr>
+<tr><td>-r -p -t -o</td><td>creates an OSM file containing data which are valid at given date and within given polygon. Note: Parameter -o declares an output file. This file is created / overwritten.</td></tr>
+<tr><td>-r -p -s</td><td>creates an stRDF file containing data which are valid within given polygon</td></tr>
 </table>
