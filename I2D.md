@@ -20,13 +20,15 @@ geometry without an object.
 
 In OSM, both concepts are combined.
 
-<pre><code><node id="xx" lat=".." long=".."/>
+<pre><code>
+<node id="xx" lat=".." long=".."/>
 </code></pre>
 
 Is just a geometry. There are no object information. This entry is required to
 be part of a way or relation.
 
-<pre><code><node id="xx" lat=".." long="..">
+<pre><code>
+<node id="xx" lat=".." long="..">
 <tag k=TODO v=TODO>
 </node>
 </code></pre>
