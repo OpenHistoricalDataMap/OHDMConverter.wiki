@@ -10,8 +10,8 @@
 * [Create (historic) OSM files](wiki/R2O)
 
 # Data structures
-* [Intermediate DB](wiki/Home)
+* [Intermediate DB](wiki/IntermediateDB)
 * [OHDM DB](https://github.com/OpenHistoricalDataMap/OHDM-Documentation/wiki/OHDM-Data-Model)
-* [Rendering DB](wiki/Home)
-* [Mapnik DB](wiki/Home)
-* [Spatial Temporal RDF](wiki/Home)
+* [Rendering DB](wiki/RenderingDB)
+* [Mapnik DB](wiki/MapnikDB)
+* [Spatial Temporal RDF](wiki/strdf)
