@@ -11,7 +11,7 @@
 
 # Data structures
 * [Intermediate DB](wiki/Home)
-* [OHDM DB](wiki/Home)
+* [OHDM DB](https://github.com/OpenHistoricalDataMap/OHDM-Documentation/wiki/OHDM-Data-Model)
 * [Rendering DB](wiki/Home)
 * [Mapnik DB](wiki/Home)
 * [Spatial Temporal RDF](wiki/Home)
