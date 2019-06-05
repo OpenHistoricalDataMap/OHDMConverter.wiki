@@ -4,6 +4,7 @@ The intermediate DB is more or less a SQL incarnation of an OSM file.
 It comprise five tables. Their structure are straightforward.
 ![intermediate database figure](http://ohdm.net/publicPictures/intermediate_database.png)
 
+## Common columns
 Nodes, ways and relations table contain data of nodes etc.
 These three tables have several columns in common: First, they store 
 data taken from osm file:
@@ -28,4 +29,6 @@ Secondly, each table has some flags which are used for the OHDM/OSM archive upda
 <tr><td>object_new</td><td>osm entity is new</td></tr>
 <tr><td>valid</td><td>osm entity is valid and unchanged since last update</td></tr>
 </table>
+
+## Special columns
 
