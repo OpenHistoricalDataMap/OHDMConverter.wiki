@@ -1,13 +1,13 @@
 * [Home](wiki/Home)
 
 # Conversions
-* [Import OSM into OHDM (1)](wiki/O2I)
-* [Import OSM into OHDM (2)](wiki/I2D)
-* [Update OSM archive](wiki/U2D)
-* [Create Rendering tables](wiki/D2R)
-* [Create Mapnik tables](wiki/R2M)
-* [Create stRDF](wiki/R2S)
-* [Create (historic) OSM files](wiki/R2O)
+* [Import OSM into OHDM (1)](O2I)
+* [Import OSM into OHDM (2)](I2D)
+* [Update OSM archive](U2D)
+* [Create Rendering tables](D2R)
+* [Create Mapnik tables](R2M)
+* [Create stRDF](R2S)
+* [Create (historic) OSM files](R2O)
 
 # Data structures
 * [Intermediate DB](IntermediateDB)
