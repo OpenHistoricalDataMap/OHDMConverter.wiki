@@ -32,3 +32,42 @@ Secondly, each table has some flags which are used for the OHDM/OSM archive upda
 
 ## Special columns
 
+### Nodes table
+<table>
+<tr><td>longitude</td></tr>
+<tr><td>latitude</td></tr>
+</table>
+
+
+### Ways table
+<table>
+<tr><td>node_ids</td><td>node id in the same order as found in <nd> tags in the osm file</td></tr>
+</table>
+
+### Relations table
+<table>
+<tr><td>member_ids</td><td>member id in the same order as found in <member> tags in the osm file</td></tr>
+</table>
+
+### Waynodes
+That table describes the n-m relation between ways and nodes
+<table>
+<tr><td>id</td><td>primary key</td></tr>
+<tr><td>way_id</td><td>foreign key to ways table</td></tr>
+<tr><td>node_id</td><td>foreign key to nodes table (nodes making up that way)</td></tr>
+</table>
+
+### Relationsmember
+That table describes the n-m relation between relations and other entities
+<table>
+<tr><td>id</td><td>primary key</td></tr>
+<tr><td>relation_id</td><td>foreign key to relations table (relation that is described)</td></tr>
+<tr><td>node_id</td><td>foreign key to nodes table (node is part of the relation)</td></tr>
+<tr><td>way_id</td><td>foreign key to ways table (way is part of the relation)</td></tr>
+<tr><td>member_relation_id</td><td>foreign key to relations table (relation is part of the relation)</td></tr>
+<tr><td>role</td><td>role played by node, way or relation in this relation</td></tr>
+</table>
+
+
+
+
