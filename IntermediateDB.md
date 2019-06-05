@@ -5,13 +5,24 @@ It comprise five tables. Their structure are straightforward.
 ![intermediate database figure](http://ohdm.net/publicPictures/intermediate_database.png)
 
 Nodes, ways and relations table contain data of nodes etc.
-These three tables have several columns in common:
+These three tables have several columns in common: First, they store 
+data taken from osm file:
 
 <table>
 <tr><td>id</td><td>primary key</td></tr>
 <tr><td>osm_id</td><td>the osm id</td></tr>
 <tr><td>tstamp</td><td>timestamp (last change date)</td></tr>
 <tr><td>classcode</td><td>foreign key referencing a row in OHDM classification table</td></tr>
-<tr><td>otherclasscodes</td><td>TODO</td></tr>
+<tr><td>otherclasscodes</td><td>osm objects can be of more than one map feature</td></tr>
+<tr><td>serializedtags</td><td>tags from osm file</td></tr>
 <tr><td>TODO</td><td>TODO</td></tr>
 </table>
+
+Secondly, each table has some flags which are used for the OHDM/OSM archive update:
+<table>
+<tr><td>ohdm_geom_id</td><td>ohdm id of a geometry that was produced from this osm entity (can be null)</td></tr>
+<tr><td>ohdm_geom_type</td><td>geometry type (point, linestring, polygon</td></tr>
+<tr><td>ohdm_object_id</td><td>ohdm id of an object that was produced from this osm entity (can be null)</td></tr>
+<tr><td>TODO</td><td>TODO</td></tr>
+</table>
+
