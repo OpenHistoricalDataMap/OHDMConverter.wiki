@@ -9,6 +9,6 @@ those original osm data. This process has three steps: processing nodes, ways an
 relations.
 
 The general idea is to split object descriptions and geometries to explicitly
-express the n-m-relationsship between object and geometries in each GIS. 
+express the [n-m-relationsship between object and geometries in each GIS](https://github.com/OpenHistoricalDataMap/OHDM-Documentation/wiki/OHDM-Data-Model)
 
 1. Nodes are 
