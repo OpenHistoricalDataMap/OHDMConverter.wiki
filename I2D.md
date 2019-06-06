@@ -102,5 +102,5 @@ In that case, object (e.g. university) refer to other objects (e.g. campus1, cam
 is described with the objetc_geometry table. An object (target_object) is referenced instead of a
 geometry. The rest is identical to nodes and ways.
 
-**OHDM transforms OSM data into PostGIS geometries, has extracted object information and
-the relationship between both.**
+**OHDM transforms OSM data into PostGIS geometries, extracts object information and
+the relationship between both. That's the basis to produce time aware maps.**
