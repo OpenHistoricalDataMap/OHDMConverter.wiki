@@ -65,7 +65,7 @@ Here are the rules:
 Objects and geometries form a n-m-relation in OHDM. Objects are stored in the object table in 
 the [OHDM database](https://github.com/OpenHistoricalDataMap/OHDM-Documentation/wiki/OHDM-Data-Model).
 Geometries are stored in one of three tables (points, lines, polygons). Table object_geometry 
-established the relation between both. Beside foreign key to object and geometry, it contains
+establishs the relation between both. Beside foreign key to object and geometry, it contains
 timestamps (valid_from, valid_since), classid (number describing the map feature (subclass)). 
 It also keeps all other tags (others than name, map feature).
 
