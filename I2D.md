@@ -1,4 +1,4 @@
-# Convert OSM to OHDM data - separate objects and geometries
+# Convert OSM to OHDM data
 
 ![I2O figure](http://www.ohdm.net/publicPictures/i2d.png)
 
