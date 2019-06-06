@@ -14,8 +14,16 @@ Geographic systems always deal with two things: objects and geometries, even if 
 explicitely. Geometry is the shape of something. It is best describe with a vector geometry.
 The described _something_ is the object, see als [n-m-relationsship between object and geometries in each GIS](https://github.com/OpenHistoricalDataMap/OHDM-Documentation/wiki/OHDM-Data-Model)
 
-OSM does mix both concepts - which is completely ok because we don't deal with time.
+OSM does mix both concepts - which is completely ok because OSM does not deal with time. 
+Objects and geometries have the tendency to be persistent. Their relationship changes more often.
+Imagine a shop moving from location A to B.
 
+Geometry of A and B will not change (necessarily). Neither will the shop object. It is still
+the same shop but at another location. What changed was the relationship between object (shop) and
+geometry (A to B). A system that deals with historic location based data must explicitely describe
+that relationship.
+
+## Converting OSM
 Examples:
 ```
 <node id="xx" ... lat=".." long=".."/>
