@@ -1,4 +1,4 @@
-* [Home](wiki/Home)
+* [Home](Home)
 
 # Conversions
 * [Import OSM into OHDM (1)](O2I)
