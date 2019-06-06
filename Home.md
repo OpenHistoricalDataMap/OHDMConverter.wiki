@@ -56,7 +56,7 @@ valid combinations:
 
 <table>
 <tr><td>Parameters</td><td>Action</td></tr>
-<tr><td>[-o -i](O2I)</td><td>Imports an OSM file into intermediate database</td></tr>
+<tr><td>-o -i</td><td>Imports an OSM file into intermediate database</td></tr>
 <tr><td>-i -d</td><td>Drops, recreates OHDM database and fills with data from intermediate database (can be very time consuming)</td></tr>
 <tr><td>-o -i -d</td><td>combination: sets up a fresh OHDM database from an OSM file</td></tr>
 <tr><td>-o -i -u -d</td><td>Imports an OSM file into update database and starts update process of the OHDM/OSM archive <tr><td>-d -r</td><td>creates rendering tables from OHDM </td></tr>
