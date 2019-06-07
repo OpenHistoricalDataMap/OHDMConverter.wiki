@@ -18,5 +18,31 @@ The following table describes usage and source of each column in
 the rendering database.
 
 <table>
-<tr><td></td></tr>
+<tr>
+<td>point | line | polygon</td><td>geometry (depending on table, a point, line etc.)</td><td>from point, lines or polygon table</td>
+</tr>
+<tr>
+<td>object_id</td><td>foreign key OHDM object table</td><td>from object_geometry table</td>
+</tr>
+<tr>
+<td>geom_id</td><td>foreign key OHDM (points, lines or polygons) table - it is redundant: the actually geometry is alsoin this table</td><td>from object_geometry table</td>
+</tr>
+<tr>
+<td>classid</td><td>foreign key OHDM classification table</td><td>from object_geometry table</td>
+</tr>
+<tr>
+<td>subclassname</td><td>name (string) of this subclass</td><td>from classification table</td>
+</tr>
+<tr>
+<td>valid_since</td><td>valid from (date)</td><td>from object_geometry table</td>
+</tr>
+<tr>
+<td>valid_until</td><td>valid until (date)</td><td>from object_geometry table</td>
+</tr>
+<tr>
+<td>valid_since_offset</td><td>offset (see OHDM DB for details)</td><td>from object_geometry table</td>
+</tr>
+<tr>
+<td>valid_until_offset</td><td>offset (see OHDM DB for details)</td><td>from object_geometry table</td>
+</tr>
 <table>
