@@ -34,6 +34,9 @@ the rendering database.
 <td>subclassname</td><td>name (string) of this subclass</td><td>from classification table</td>
 </tr>
 <tr>
+<td>tags</td><td>additional osm tags (can be null)</td><td>from object_geometry table</td>
+</tr>
+<tr>
 <td>valid_since</td><td>valid from (date)</td><td>from object_geometry table</td>
 </tr>
 <tr>
