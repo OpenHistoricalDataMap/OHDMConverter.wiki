@@ -43,9 +43,13 @@ the rendering database.
 <td>valid_until</td><td>valid until (date)</td><td>from object_geometry table</td>
 </tr>
 <tr>
-<td>valid_since_offset</td><td>offset (see OHDM DB for details)</td><td>from object_geometry table</td>
-</tr>
-<tr>
-<td>valid_until_offset</td><td>offset (see OHDM DB for details)</td><td>from object_geometry table</td>
+<td>user_id</td><td>user id (see comments below) </td><td>from object_geometry table</td>
 </tr>
 <table>
+
+## User ID
+Up to three users can be involved in creating a single row in a rendering database.
+Each row describes a relationship between an object and its geometry. Each information
+can be created by an individual user. In OHDM, each table (object, geometries, object_geometry)
+has its own user_id column. In OSM, all IDs are identical. Rendering tables only contain id
+of user who described that relationship - to avoid confusion.
