@@ -2,6 +2,8 @@
 
 ![I2O figure](http://www.ohdm.net/publicPictures/i2d.png)
 
+`java -classpath <your-jdbc-driver.jar> -jar OHDMConverter.jar -i intermediate_parameter -d ohdm_parameter`
+
 A fresh OHDM instance is usually set up by a OSM file which was 
 parsed into the intermediate database.
 
