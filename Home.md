@@ -19,7 +19,9 @@ The transformation of all those structures are done by a [Java program](https://
 this program.
 
 ## related projects
-
+[Import Tool](/OpenHistoricalDataMap/OHDMImportTool/wiki) is a web application that offers
+a simple interface to upload (historic) geometries, attach required attributes (validity time, 
+classification (board, building etc.)
 
 ## Parameters
 * -o [file name] defines osm file name. This can either be an input or output file
