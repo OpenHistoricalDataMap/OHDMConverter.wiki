@@ -12,7 +12,7 @@ OHDM provides several output formats:
 Those files can be e.g. used for offline viewers.
 * stRDF files. Spatial temporal RDF is an extension of RDF which supports geometries.
 * Mapnik: OHDM can produce the same files as osm2psql which are used e.g by mapnik. 
-Those files have two additional d[xx](hh)ate columns (since, until) declaring validaty of the objects.
+Those files have two additional date columns (since, until) declaring validaty of the objects.
 There is a patched Mapnik which understands both columns and can produce time sensitiv maps.
 
 The transformation of all those structures are done by a [Java program](https://github.com/OpenHistoricalDataMap/OSMImportUpdate). It is recommended to use the jar. The rest of this section explains the parameters of
