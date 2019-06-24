@@ -18,10 +18,13 @@ There is a patched Mapnik which understands both columns and can produce time se
 The transformation of all those structures are done by a [Java program](https://github.com/OpenHistoricalDataMap/OSMImportUpdate). It is recommended to use the jar. The rest of this section explains the parameters of
 this program.
 
-## related projects
+## Related Projects
 [Import Tool](/OpenHistoricalDataMap/OHDMImportTool/wiki) is a web application that offers
 a simple interface to upload (historic) geometries, attach required attributes (validity time, 
 classification (board, building etc.)
+
+[Android Offline Viewer](https://github.com/OpenHistoricalDataMap/OfflineViewer) is an Android
+app. It is an offline renderer / viewer for OSM files specifically tailored for use with OHDM.
 
 ## Parameters
 * -o [file name] defines osm file name. This can either be an input or output file
