@@ -42,7 +42,7 @@ schema:schema_for_intermediate_database
 **Note: In this version: all databases MUST be located on the same database server**
 
 * -u [parameter file name] declares update database
-* -o [parameter file name] declares OHDM database
+* -d [parameter file name] declares OHDM database
 * -r [parameter file name] declares OHDM rendering database
 Parameter file requires an additional line:
 <pre><code>
