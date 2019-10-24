@@ -58,9 +58,9 @@ just try - no harm will be done, a few tables are created
 * -t [Date-String] a date string like "2117-12-11" (quite an interesting date btw.)
 * -s [filename] stRDF output file name. Note: that file is created / overwritten.
 
-##Parameter combinations and actions
-Combinations of parameters produce different actions. Here is an overview on all 
-valid combinations:
+## Parameter combinations and actions
+Combinations of parameters produce different output. Here is an overview of some
+combinations:
 
 <table>
 <tr><td>Parameters</td><td>Action</td></tr>
