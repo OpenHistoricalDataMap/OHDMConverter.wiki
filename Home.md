@@ -80,3 +80,29 @@ combinations:
 <tr><td>java -jar OHDMConverter.jar -r db_rendering.txt -s stRDF.out.txt -p "POLYGON((10 45, 10 55, 15 55, 15 45, 10 45))"</td></tr>
 </table>
 
+## Initial / update import from OSM
+OHDMConverter converts data. Some processing can be performed in parallel - some can not. Reading or writing an OSM file cannot be parallelized. Filling the OHDM database from an intermediate database can. The _chunk reader_ feature was introduced to reduce that very long lasting process.
+
+* -buildimportcmd .. forces the converter to produce commands lines instead of performing a command
+
+Each command processes a number of lines (chunks) from intermediate database. We call it chunk processing.
+
+It can be followed by some optional parameters
+* -parallel [#process] .. creates commands that launch up to a given number of parallel processes. Rule of thumb: Half of your cpu cores if you don't plan to do anything else on that machine. (Just half of it. Database requires resources as well.)
+* -size [number] .. size of each chunk - default is 10.000. Increase this number if you have a fast computer.
+* -jar [jarfiles] .. required jarfiles (e.g. jdbc)
+
+Result is produced over standard out. It is a good idea to redirect this output into a file.
+
+### Example
+java -jar OHDMConverter.jar -buildimportcmd parallel 4 -size 100000 -i db_inter.txt -d db_ohdm.txt
+
+would produce an output like this:
+java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -reset -from 1 -to 100000 -nodes 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err
+java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 100001 -to 200000 -nodes 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err &
+java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 200001 -to 300000 -nodes 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err &
+..
+java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 1 -to 100000 -ways 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err &
+...
+
+It is much faster. Note: Relation import cannot be parallized.
