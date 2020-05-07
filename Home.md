@@ -114,4 +114,4 @@ java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 
 
 ...
 
-Up to two processes work in parallel in this example (-parallel 2). Depending on you hardware, this can be much faster. Note: Relation import cannot be parallized.
+Put it into a file and use it as shell command. Up to two processes work in parallel in this example (-parallel 2). Depending on you hardware, this can be much faster. Note: Relation import cannot be parallized.
