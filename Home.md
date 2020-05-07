@@ -98,6 +98,7 @@ Result is produced over standard out. It is a good idea to redirect this output 
 java -jar OHDMConverter.jar -buildimportcmd parallel 4 -size 100000 -i db_inter.txt -d db_ohdm.txt
 
 would produce an output like this:
+
 java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -reset -from 1 -to 100000 -nodes 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err
 java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 100001 -to 200000 -nodes 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err &
 java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 200001 -to 300000 -nodes 1>> chunkImport_2020_05_07_log 2>> chunkImport_2020_05_07_err &
