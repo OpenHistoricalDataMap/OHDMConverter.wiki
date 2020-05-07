@@ -88,7 +88,7 @@ OHDMConverter converts data. Some processing can be performed in parallel - some
 Each command processes a number of lines (chunks) from intermediate database. We call it chunk processing.
 
 It can be followed by some optional parameters
-* -parallel [#process] .. creates commands that launch up to a given number of parallel processes. Rule of thumb: Half of your cpu cores if you don't plan to do anything else on that machine. (Just half of it. Database requires resources as well.)
+* -parallel [#processes] .. creates commands that launch up to a given number of parallel processes. Rule of thumb: Half of your cpu cores if you don't plan to do anything else on that machine. (Just half of it. Database requires resources as well.)
 * -size [number] .. size of each chunk - default is 10.000. Increase this number if you have a fast computer.
 * -jar [jarfiles] .. required jarfiles (e.g. jdbc)
 
