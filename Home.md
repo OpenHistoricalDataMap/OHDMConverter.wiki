@@ -99,18 +99,18 @@ java -jar OHDMConverter.jar -buildimportcmd -parallel 2 -size 100000 -i db_inter
 
 would produce an output like this:
 
-java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -reset -from 1 -to 100000 -nodes 1>> chunkImport.log 2>> chunkImport.err
+java -jar OHDMConverter.jar -chunkprocess -i db_inter.txt -d db_ohdm.txt -reset -from 1 -to 100000 -nodes 1>> chunkImport.log 2>> chunkImport.err
 
-java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 100001 -to 200000 -nodes 1>> chunkImport.log 2>> chunkImport.err &
+java -jar OHDMConverter.jar -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 100001 -to 200000 -nodes 1>> chunkImport.log 2>> chunkImport.err &
 
-java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 200001 -to 300000 -nodes 1>> chunkImport.log 2>> chunkImport.err 
+java -jar OHDMConverter.jar -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 200001 -to 300000 -nodes 1>> chunkImport.log 2>> chunkImport.err 
 
-java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 300001 -to 400000 -nodes 1>> 
+java -jar OHDMConverter.jar -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 300001 -to 400000 -nodes 1>> 
 chunkImport.log 2>> chunkImport.err &
 
 ..
 
-java -jar util.OHDMConverter -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 1 -to 100000 -ways 1>> chunkImport.log 2>> chunkImport.err &
+java -jar OHDMConverter.jar -chunkprocess -i db_inter.txt -d db_ohdm.txt -from 1 -to 100000 -ways 1>> chunkImport.log 2>> chunkImport.err &
 
 ...
 
