@@ -46,4 +46,4 @@ Run the import with a command line similar to this:
 ```
 java -classpath <your-jdbc-driver.jar> -jar OHDMConverter.jar -h historic_import_parameter -d ohdm_parameter
 ```
-
+The data are now imported. Each import is logged with a row in the ```external_imports``` table in ohdm. It contains all necessary information to remove imported data if necessary.
