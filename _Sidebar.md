@@ -8,6 +8,7 @@
 * [Create Mapnik tables](R2M)
 * [Create stRDF](R2S)
 * [Create (historic) OSM files](R2O)
+* [Import historic (shape)files into OHDM](H2D)
 
 # Data structures
 * [Intermediate DB](IntermediateDB)
