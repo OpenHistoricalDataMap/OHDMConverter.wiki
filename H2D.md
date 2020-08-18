@@ -36,9 +36,19 @@ schema:importhistoric
 columnNameObjectName: [enter column name that contains geoobject name]
 columnNameGeometry: [enter column name that contains objects' geometry]
 tableName: [enter table name]
-validSince: [data are valid since: format yyyy-mm-dd]
-validUntil: [data are valid until: format yyyy-mm-dd]
+columnValidSinceDay: [column that contains data of first valid day of this object - default 01]
+columnValidSinceMonth: [column that contains data of first valid month of this object - default 01]
+columnValidSinceYear: [column that contains data of first valid year of this object - validSince or this entry must be set]
+columnValidUntilDay: [column that contains data of last valid day of this object - default 28]
+columnValidUntilMonth: [column that contains data of last valid onth of this object - default 12]
+columnValidUntilYear: [column that contains data of last valid year of this object - validUntil or this entry must be set]
+validSince: [data are valid since: format yyyy-mm-dd - used if no validSince columns are defined]
+validUntil: [data are valid until: format yyyy-mm-dd - used if no validUntil columns are defined]
 classificationID: [enter classification id, can be found in table classification, e.g. 13 - borders] 
+sourceURL: [url from which you have received the data - can be empty]
+sourceLicense: [data license - must be with your project of course]
+sourceComments: [a comment]
+sourceCitation: [even if it is not explicitly required - cite creator of the data.]
 ```
 
 The first few lines describe database access as usual. There are more details to describe, though. Imported data usually contain more than just geometries. Very often, data even contain more geometries for a object, e.g. borders of a country but also its capital. Each import process will only import _one_ geometry. Nevertheless, the import can be repeated with another geometry column.
