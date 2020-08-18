@@ -1,4 +1,4 @@
-![OHDM databases and supported formats](http://www.ohdm.net/publicPictures/OHDM_Databases.png)
+![OHDM databases and supported formats](http://www.ohdm.net/publicPictures/H2D.png)
 
 Importing historic vector geometries into OHDM is a two step process:
 1. Import the external geometries into a postgis table
