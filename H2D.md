@@ -6,7 +6,8 @@ Importing historic vector geometries into OHDM is a two step process:
 
 Step 1 requires format specific database tools. Step 2 is done by our OHDMConverter.
 
-# Step 1: Import external geometries
+# Step 1: Import geometries into Import DB
+Create a schema (e.g. _import_) in your OHDM DB server. Geometries come often in a standardized export format, like shapefile. Those geometries have to imported into a PostGIS-Table in a first step.
 ## Import Shapefiles
 Use [shp2pgsql](https://postgis.net/docs/using_postgis_dbmanagement.html#shp2pgsql_usage) for this task. It produces statement which can be processed by [psql](https://www.postgresql.org/docs/9.2/app-psql.html).
 
