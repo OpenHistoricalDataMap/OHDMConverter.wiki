@@ -18,6 +18,8 @@ This first step is mostly a conversion from XML to SQL tables.
 The only calculation is required to find the classid from OHDM classification table based on the
 described map features in the osm entry tags.
 
+A little [movie](http://www.ohdm.net/videos/OSM2InterAndInter2OHDM.mkv) shows the process with example data.
+
 
 
 
