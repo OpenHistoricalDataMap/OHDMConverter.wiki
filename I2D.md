@@ -11,7 +11,7 @@ In this second step, geo objects, geometries and their relations are extracted f
 those original osm data. This process has three steps: processing nodes, ways and
 relations.
 
-A little [movie](http://www.ohdm.net/videos/OSM2InterAndInter2OHDM.mkv)the process.
+A little [movie](http://www.ohdm.net/videos/OSM2InterAndInter2OHDM.mkv) shows the process with example data.
 
 ## About objects and geometries in the flux of time
 Geographic systems always deal with two things: objects and geometries, even if they don't do it
