@@ -7,6 +7,7 @@
 * [Create Rendering tables](D2R)
 * [Create Mapnik tables](R2M)
 * [Create stRDF](R2S)
+* [Create GeoSPARQL input](R2G)
 * [Create (historic) OSM files](R2O)
 * [Import historic (shape)files into OHDM](H2D)
 
