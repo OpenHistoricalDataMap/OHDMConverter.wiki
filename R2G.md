@@ -4,7 +4,7 @@
 
 This command will produce a RDF turtle file with your chosen filename. This file can than be used in the fuseki geosparql server.
 
-# Setting up the Fuseki GeoSPARQL Server with your rdf.ttl file
+# Setting up the Fuseki GeoSPARQL Server with your RDF turtle file
 
 1. Download the Fuseki Geosparql Server
 https://github.com/apache/jena/tree/master/jena-fuseki2/jena-fuseki-geosparql
