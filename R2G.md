@@ -15,4 +15,4 @@ This will start your server with the default settings, you can add more argument
 Values you probably want to change are port(default: 3030), dataset name(default: ds) and loopback only(default true).
 For that refer to the official Fuseki GeoSPARQL documentation https://jena.apache.org/documentation/geosparql/geosparql-fuseki 
 
-To update your dataset you will have to restart the server with a new RDF turtle file following steps 2) and 3)
+To update your dataset you will have to restart the server with a new RDF turtle file following steps 2. and 3.
