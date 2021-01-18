@@ -2,7 +2,7 @@
 
 `java -classpath <your-jdbc-driver.jar> -jar OHDMConverter.jar -r rendering_parameter -f <filename.ttl>`
 
-This command will produce a RDF turtle file with your chosen filename. This file can than be used in the fuseki geosparql server.
+This command will produce a RDF turtle file with your chosen filename. This file can than be used in the Fuseki GeoSPARQL server.
 
 # Setting up the Fuseki GeoSPARQL Server with your RDF turtle file
 
