@@ -6,7 +6,7 @@ This command will produce a RDF turtle file with your chosen filename. This file
 
 # Setting up the Fuseki GeoSPARQL Server with your RDF turtle file
 
-1. Clone the Fuseki GeoSPARQL server
+1. Clone Apache Jena
 https://github.com/apache/jena
 2. Move your rdf.ttl into the /tree/master/jena-fuseki2/jena-fuseki-geosparql directory 
 3. run `java -jar jena-fuseki-geosparql-VER.jar -rf <filename.ttl>` 
