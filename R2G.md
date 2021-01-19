@@ -13,7 +13,7 @@ https://github.com/apache/jena/tree/master/jena-fuseki2/jena-fuseki-geosparql<br
 The documentation can be found at the following links.<br>
 https://jena.apache.org/documentation/geosparql/index<br>
 https://jena.apache.org/documentation/geosparql/geosparql-fuseki <br><br>
-2. run `java -jar jena-fuseki-geosparql-3.14.0-SNAPSHOT.jar -rf <pathtofile/filename.ttl>` <br>
+2. run `java -jar <jena-fuseki-geosparql.jar> -rf <pathtofile/filename.ttl>` <br>
 
 This will start your server with the default settings, you can add more arguments for further customization. 
 Values you might want to change are: 
