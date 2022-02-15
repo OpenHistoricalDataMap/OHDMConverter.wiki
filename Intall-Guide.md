@@ -14,7 +14,7 @@ download PostGreSQL https://www.postgresql.org/download/windows/
 
 Follow installation steps, but be sure to activate all components during installation
 
-Password is important for later! Port can be left default, but is also to remember. On completion the StackBuilder should be selected, but this can also be started manually. To install is: 
+Password is important for later! Port can be left default (5432), but is also to remember. On completion the StackBuilder should be selected, but this can also be started manually. Requirements to install are: 
 * JDBC Driver under the Database Drivers category 
 * PostGIS under the Spatial Extensions category
 
@@ -26,26 +26,25 @@ Located in the installation path C:\Program Files\PostgreSQL\14\scripts\runpsql.
 On Windows 10, it can also be started via search:<br>
 Windows key &rarr; enter sql shell &rarr; Open SQL Shell (psql)
 
-First settings:<br>
-**Server** Server on which the database should be stored <br>
-**Database** connection to a database (at first start at default "postgres")
-for the first start)<br>
+connection settings:<br>
+**Server** database location <br>
+**Database** connection to a database (initial start uses default "postgres")<br>
 **Port** The port set in the installation<br>
-**Username** At first start postgres, otherwise the created user with all rights<br>
+**Username** default: "postgres", otherwise the previously created user with all rights<br>
 **Password** The password set during installation
 
 If all settings are set correctly, the new line `postgres=#` is the PostgreSQL shell Input.
 
 ---
 
-## on the sql shell for each system
+## Execute in sql shell on any system
 create new database `CREATE DATABASE ohdm;`
 
 connect to the new database `\c ohdm;`
 
 install necessary extension:<br>
-* CREATE EXTENSION hstore;
-* CREATE EXTENSION postgis;
+* `CREATE EXTENSION hstore`;
+* `CREATE EXTENSION postgis`;
 
 
 # OSM &rarr; Intermediate Database
