@@ -62,7 +62,8 @@ in addition change password: `ALTER USER postgres WITH PASSWORD 'postgres';`
 OSM files can be exported via the official website https://www.openstreetmap.org/, <br>
 but you have to pay attention to the size. <br>
 To fetch larger OSM data, they must be fetched from the Planet OSM site <br>
-https://planet.openstreetmap.org/.
+https://planet.openstreetmap.org/. or<br>
+https://download.geofabrik.de/europe/germany.html
 
 ## OHDMConverter
 The OHDMConverter can be downloaded from the releases. <br>
