@@ -46,6 +46,8 @@ install necessary extension:<br>
 * `CREATE EXTENSION hstore`;
 * `CREATE EXTENSION postgis`;
 
+in addition change password: `ALTER USER postgres WITH PASSWORD 'postgres';`
+
 
 # OSM &rarr; Intermediate Database
 ## create database connection file
