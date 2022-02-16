@@ -4,7 +4,7 @@ install PostGreSQl `sudo apt-get -y install postgresql`
 
 additionally install PostGIS `sudo apt-get -y install postgis`
 
-Register user postgres on the system as SuperUser `sudo -iu postgre`<br>
+Register user postgres on the system as SuperUser `sudo -iu postgres`<br>
 start PostGreSQL shell `psql`
 
 ---
