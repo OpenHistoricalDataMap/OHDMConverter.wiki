@@ -50,6 +50,7 @@ in addition change password: `ALTER USER postgres WITH PASSWORD 'postgres';`
 
 
 # OSM &rarr; Intermediate Database
+`CREATE SCHEMA osm2inter;`
 ## create database connection file
 > servername : your_server_dns_name or ip_address<br>
 > portnumber : port_number<br>
