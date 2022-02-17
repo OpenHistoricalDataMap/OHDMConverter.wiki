@@ -66,6 +66,11 @@ To fetch larger OSM data, they must be fetched from the Planet OSM site <br>
 https://planet.openstreetmap.org/. or<br>
 https://download.geofabrik.de/europe/germany.html &larr; you need a converter for these files https://wiki.openstreetmap.org/wiki/Osmconvert
 
+short:<br>
+`wget https://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf`<br>
+`sudo apt install osmctools`<br>
+`osmconvert berlin-latest.osm.pbf >berlin.osm`<br>
+
 ## OHDMConverter
 The OHDMConverter can be downloaded from the releases. <br>
 https://github.com/OpenHistoricalDataMap/OHDMConverter/releases <br>
