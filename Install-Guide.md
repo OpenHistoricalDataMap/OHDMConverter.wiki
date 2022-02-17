@@ -68,7 +68,8 @@ https://download.geofabrik.de/europe/germany.html &larr; you need a converter fo
 
 ## OHDMConverter
 The OHDMConverter can be downloaded from the releases. <br>
-https://github.com/OpenHistoricalDataMap/OHDMConverter/releases
+https://github.com/OpenHistoricalDataMap/OHDMConverter/releases <br>
+or with `wget https://github.com/OpenHistoricalDataMap/OHDMConverter/releases/download/v0.5.1/OHDMConverter_0_5_1.jar`
 
 
 > install Java if necessary
@@ -81,7 +82,8 @@ https://github.com/OpenHistoricalDataMap/OHDMConverter/releases
 >> - Ocrale JDK (possible with login) https://www.oracle.com/java/technologies/downloads/#java11-windows
 
 ## JDBC (Java Database Connectivity) Driver
-can be downloaded at https://jdbc.postgresql.org/download.html
+can be downloaded at https://jdbc.postgresql.org/download.html <br>
+or with `wget https://jdbc.postgresql.org/download/postgresql-42.3.3.jar`
 
 ---
 <br><br>
