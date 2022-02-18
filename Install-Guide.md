@@ -71,6 +71,8 @@ short:<br>
 `sudo apt install osmctools`<br>
 `osmconvert berlin-latest.osm.pbf >berlin.osm`<br>
 
+or download the bz2 container and extract it
+
 ## OHDMConverter
 The OHDMConverter can be downloaded from the releases. <br>
 https://github.com/OpenHistoricalDataMap/OHDMConverter/releases <br>
