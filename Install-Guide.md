@@ -96,6 +96,8 @@ or with `wget https://jdbc.postgresql.org/download/postgresql-42.3.3.jar`
 <br><br>
 All the necessary components are now installed. The first conversion instruction can be followed.<br>
 https://github.com/OpenHistoricalDataMap/OHDMConverter/wiki/O2I
+---
+<br><br><br><br>
 
 ## Known Errors and their fix
 ### Windows
