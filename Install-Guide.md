@@ -22,7 +22,7 @@ Afterwards the system should be restarted.
 # initdb
 to run initdb and pg_ctl, you can set the postgresql path to the PATH environmental variable or start this applications from the folder (e.g. <br>Linux standard: `usr/lib/postgresql/[version_number]/bin/initdb`, <br>Windows 10: `C:\Program Files\PostgreSQL\[versions_number]\bin\initdb.exe`)
 
-in Linux it must be additionally noted that the initialization of the database must be done with the database SuperUser on the system (e.g. with the the default user postgres `sudo -iu postgres`)
+in Linux it must be additionally noted that the initialization of the database must be done with the database SuperUser on the system <br>(e.g. with the the default user postgres `sudo -iu postgres`)
 
 |   |   |
 |---|---|
@@ -36,7 +36,7 @@ Only the connection itself differs from system to system:
 
 | Linux                                    | Windows 10                                               | Mac OS                                                          |
 |------------------------------------------|----------------------------------------------------------|-----------------------------------------------------------------|
-| `psql -p [port_number] -U [database_user]` | Windows key &rarr; enter sql shell &rarr; Open SQL Shell | open the Launchpad &rarr; enter sql shell &rarr; open SQL Shell |
+| `psql -p [port_number] -U [database_user]` | Windows key &rarr;<br> enter sql shell &rarr;<br> Open SQL Shell | open the Launchpad &rarr;<br> enter sql shell &rarr;<br> open SQL Shell |
 
 ---
 
