@@ -1,15 +1,12 @@
-# install PostGreSQL
-## linux
+# install PostGIS
+## **linux**
 install PostGreSQl `sudo apt-get -y install postgresql`
 
 additionally install PostGIS `sudo apt-get -y install postgis`
 
-Register user postgres on the system as SuperUser `sudo -iu postgres`<br>
-start PostGreSQL shell `psql`
-
 ---
 
-## windows & mac os
+## **windows & mac os**
 download PostGreSQL https://www.postgresql.org/download/
 
 Follow installation steps, but be sure to activate all components during installation
@@ -20,11 +17,30 @@ Requirements to install are: PostGIS under the Spatial Extensions category
 During the installation of PostGIS some environment variables are requested, all of them should be activated. <br>
 Afterwards the system should be restarted.
 
-| Windows 10                                               | Mac OS                                                          |
-|----------------------------------------------------------|-----------------------------------------------------------------|
-| Windows key &rarr; enter sql shell &rarr; open SQL Shell | open the Launchpad &rarr; enter sql shell &rarr; open SQL Shell |
+---
 
-connection settings:<br>
+# initdb
+to run initdb and pg_ctl, you can set the postgresql path to the PATH environmental variable or start this applications from the folder (e.g. <br>Linux standard: `usr/lib/postgresql/[version_number]/bin/initdb`, <br>Windows 10: `C:\Program Files\PostgreSQL\[versions_number]\bin\initdb.exe`)
+
+in Linux it must be additionally noted that the initialization of the database must be done with the database SuperUser on the system (e.g. with the the default user postgres `sudo -iu postgres`)
+
+|   |   |
+|---|---|
+| initialize database   | `initdb -D [path/to/database] -U [database_user]` |
+| start datbase cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]"` |
+
+---
+
+# manipulate database
+Only the connection itself differs from system to system:
+
+| Linux                                    | Windows 10                                               | Mac OS                                                          |
+|------------------------------------------|----------------------------------------------------------|-----------------------------------------------------------------|
+| `psql -p [port_number] -U [database_user]` | Windows key &rarr; enter sql shell &rarr; Open SQL Shell | open the Launchpad &rarr; enter sql shell &rarr; open SQL Shell |
+
+---
+
+For Windows 10 and Mac OS, the connectivity parameters must be set when starting the SQL Shell::<br>
 **Server** database location <br>
 **Database** connection to a database (initial start uses default "postgres")<br>
 **Port** The port set in the installation<br>
@@ -35,7 +51,6 @@ If all settings are set correctly, the new line `postgres=#` is the PostgreSQL s
 
 ---
 
-## Execute in sql shell on any system
 create new database `CREATE DATABASE ohdm;`
 
 connect to the new database `\c ohdm;`
