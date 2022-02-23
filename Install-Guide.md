@@ -9,22 +9,20 @@ start PostGreSQL shell `psql`
 
 ---
 
-## windows
-download PostGreSQL https://www.postgresql.org/download/windows/
+## windows & mac os
+download PostGreSQL https://www.postgresql.org/download/
 
 Follow installation steps, but be sure to activate all components during installation
 
-Password is important for later! Port can be left default (5432), but is also to remember. On completion the StackBuilder should be selected, but this can also be started manually. Requirements to install are: 
-* JDBC Driver under the Database Drivers category 
-* PostGIS under the Spatial Extensions category
+Password is important for later! Port can be left default (5432), but is also to remember. On completion the StackBuilder should be selected, but this can also be started manually.<br>
+Requirements to install are: PostGIS under the Spatial Extensions category
 
 During the installation of PostGIS some environment variables are requested, all of them should be activated. <br>
 Afterwards the system should be restarted.
 
-Located in the installation path C:\Program Files\PostgreSQL\14\scripts\runpsql.bat 
-
-On Windows 10, it can also be started via search:<br>
-Windows key &rarr; enter sql shell &rarr; Open SQL Shell (psql)
+| Windows 10                                               | Mac OS                                                          |
+|----------------------------------------------------------|-----------------------------------------------------------------|
+| Windows key &rarr; enter sql shell &rarr; open SQL Shell | open the Launchpad &rarr; enter sql shell &rarr; open SQL Shell |
 
 connection settings:<br>
 **Server** database location <br>
@@ -96,8 +94,9 @@ or with `wget https://jdbc.postgresql.org/download/postgresql-42.3.3.jar`
 <br><br>
 All the necessary components are now installed. The first conversion instruction can be followed.<br>
 https://github.com/OpenHistoricalDataMap/OHDMConverter/wiki/O2I
+
 ---
-<br><br><br><br>
+<br><br>
 
 ## Known Errors and their fix
 ### Windows
