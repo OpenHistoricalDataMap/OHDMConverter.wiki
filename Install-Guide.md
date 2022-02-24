@@ -24,6 +24,18 @@ Afterwards the system should be restarted.
 
 ---
 
+# initdb
+to run initdb and pg_ctl, you can set the postgresql path to the PATH environmental variable or start this applications from the folder (e.g. <br>Linux standard: `usr/lib/postgresql/[version_number]/bin/initdb`, <br>Windows 10: `C:\Program Files\PostgreSQL\[versions_number]\bin\initdb.exe`)
+
+in Linux it must be additionally noted that the initialization of the database must be done with the database SuperUser on the system <br>(e.g. with the the default user postgres `sudo -iu postgres`)
+
+|   |   |
+|---|---|
+| initialize database   | `initdb -D [path/to/database] -U [database_user]` |
+| start datbase cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]"` |
+
+---
+
 # Allow remote access
 In order to remotely access a PostgreSQL database, you must set the two main PostgreSQL configuration files:<br>
 postgresql.conf, &nbsp;&nbsp;&nbsp; pg_hba.conf
@@ -34,18 +46,6 @@ to allow all devices there are connected with the HTW network<br>
 add at the end of file pg_hba.conf &rarr; `host all all 141.45.0.0/16 md5`
 
 the 2 files namend as same in each system
-
----
-
-# initdb
-to run initdb and pg_ctl, you can set the postgresql path to the PATH environmental variable or start this applications from the folder (e.g. <br>Linux standard: `usr/lib/postgresql/[version_number]/bin/initdb`, <br>Windows 10: `C:\Program Files\PostgreSQL\[versions_number]\bin\initdb.exe`)
-
-in Linux it must be additionally noted that the initialization of the database must be done with the database SuperUser on the system <br>(e.g. with the the default user postgres `sudo -iu postgres`)
-
-|   |   |
-|---|---|
-| initialize database   | `initdb -D [path/to/database] -U [database_user]` |
-| start datbase cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]"` |
 
 ---
 
