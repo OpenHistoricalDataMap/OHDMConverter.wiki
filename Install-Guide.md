@@ -43,7 +43,7 @@ postgresql.conf, &nbsp;&nbsp;&nbsp; pg_hba.conf
 
 in postgresql.conf line 60 &rarr; `listen_addresses = '*'`
 
-to allow all devices there are connected with the HTW network<br>
+to allow all devices there are connected with i.e. the HTW network<br>
 add at the end of file pg_hba.conf &rarr; `host all all 141.45.0.0/16 md5`
 
 the 2 files namend as same in each system
