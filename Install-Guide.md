@@ -89,7 +89,7 @@ install necessary extension:<br>
 * `CREATE EXTENSION hstore`;
 * `CREATE EXTENSION postgis`;
 
-in addition change password: `ALTER USER [db_user] WITH PASSWORD '[db_user_password]';`
+in addition change password: `ALTER USER [database_user] WITH PASSWORD '[database_user_password]';`
 
 
 # OSM &rarr; Intermediate Database
@@ -144,11 +144,13 @@ https://github.com/OpenHistoricalDataMap/OHDMConverter/wiki/O2I
 <br><br>
 
 ## Known Errors and their fix
-### Windows
+### authentication type 10
 `The authentication type 10 is not supported. Check that you have configured the pg_hba.conf ... `
 
 goto dircetory of PostGreSQL, for example: `'C:\Program Files\PostgreSQL\14\data'`<br>
 * postgresql.conf change entry `password_encryption = scram-sha-256` to `password_encryption = md5`<br>
 * pg_hba.conf change all entries in row 'METHOD' to md5
 
-open a sql shell and change password: `ALTER USER postgres WITH PASSWORD 'postgres';`
+open a sql shell and change password: `ALTER USER [database_user] WITH PASSWORD '[database_user_password]';`
+
+---
