@@ -35,6 +35,15 @@ in Linux it must be additionally noted that the initialization of the database m
 | start database cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]"` |
 | register as a service | `pg_ctl register -N [service_name] -D [path/to/database]` |
 
+## for all debian like linux distros
+### Create diffent cluster
+```
+pg_createcluster [postgresql_version_number] [clustername] -p [port]
+pg_ctlcluster [postgresql_version_number] [clustername] start
+systemctl enable postgresql@[postgresql_version_number]-[clustername].service
+```
+**NOTE:** it seems to be forbidden to use test as cluster name 
+
 ---
 
 # Allow remote access
@@ -47,6 +56,8 @@ to allow all devices there are connected with i.e. the HTW network<br>
 add at the end of file pg_hba.conf &rarr; `host all all 141.45.0.0/16 md5`
 
 the 2 files namend as same in each system
+
+for the convertion additionally change all entries in row `METHOD` to `md5`
 
 ---
 
