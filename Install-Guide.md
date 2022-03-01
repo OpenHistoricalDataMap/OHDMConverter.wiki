@@ -42,7 +42,7 @@ pg_createcluster [postgresql_version_number] [clustername] -p [port]
 pg_ctlcluster [postgresql_version_number] [clustername] start
 systemctl enable postgresql@[postgresql_version_number]-[clustername].service
 ```
-**NOTE:** it seems to be forbidden to use test as cluster name 
+**NOTE:** it seems to be forbidden to use 'test' as cluster name 
 
 ---
 
