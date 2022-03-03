@@ -34,7 +34,7 @@ in Linux it must be additionally noted that the initialization of the database m
 |   |   |
 |---|---|
 | initialize database   | `initdb -D [path/to/database] -U [database_user]` |
-| start database cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]"` |
+| start database cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]" start` |
 | register as a service | `pg_ctl register -N [service_name] -D [path/to/database]` |
 
 ## for all debian like linux distros
