@@ -25,11 +25,10 @@ Afterwards the system should be restarted.
 ---
 
 # initdb
+## Windows
 If you want run multiple database server/cluster, you have to initialize them. <br>
 In default there is a server namend main on port 5432. To additionally create PostgreSQL Cluster you need initdb and pg_ctl.<br>
-to run initdb and pg_ctl, you can set the postgresql path to the PATH environmental variable or start this applications from the folder (e.g. <br>Linux standard: `usr/lib/postgresql/[version_number]/bin/initdb`, <br>Windows 10: `C:\Program Files\PostgreSQL\[versions_number]\bin\initdb.exe`)
-
-in Linux it must be additionally noted that the initialization of the database must be done with the database SuperUser on the system <br>(e.g. with the the default user postgres `sudo -iu postgres`)
+to run initdb and pg_ctl, you can set the postgresql path to the PATH environmental variable or start this applications from the folder (e.g. <br>Windows 10: `C:\Program Files\PostgreSQL\[versions_number]\bin\initdb.exe`)
 
 |   |   |
 |---|---|
@@ -37,13 +36,13 @@ in Linux it must be additionally noted that the initialization of the database m
 | start database cluster | `pg_ctl -D [path/to/database] -U [database_user] -o "-p [port_number]" start` |
 | register as a service | `pg_ctl register -N [service_name] -D [path/to/database]` |
 
-## for all debian like linux distros
-### Create diffent cluster
-```
-pg_createcluster [postgresql_version_number] [clustername] -p [port]
-pg_ctlcluster [postgresql_version_number] [clustername] start
-systemctl enable postgresql@[postgresql_version_number]-[clustername].service
-```
+## Debian-like Linux and MacOS
+|   |   |
+|---|---|
+| initialize database   | `pg_createcluster [postgresql_version_number] [clustername] -p [port]` |
+| start database cluster | `pg_ctlcluster [postgresql_version_number] [clustername] start` |
+| register as a service | `systemctl enable postgresql@[postgresql_version_number]-[clustername].service` |
+
 **NOTE:** it seems to be forbidden to use 'test' as cluster name 
 
 ---
