@@ -1,6 +1,6 @@
 * [Home](Home)
 # Setup system
-* [Install Guide](Install-Guide)
+* [Installation Guide](Installation-Guide)
 
 # Conversions
 * [Import OSM into OHDM (1)](O2I)
