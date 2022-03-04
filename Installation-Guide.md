@@ -57,7 +57,7 @@ First we need the dbms itself, in this case we use PostgreSQL as the database ma
   [PostGIS](https://postgis.net/) must be installed as an extension, this can be found under Spatial Extensions and the latest version should be selected:<br>
   _PostGIS 3.2 Bundle for PostgreSQL 14 (64bit) v3.2.0_ <br>
   Before the actual installation of PostGIS begins, the path for the downloaded files can be defined.<br>
-  During the installation the path of the installation is requested, this can be the same as for PostgreSQL itself: `C:\Program Files\PostgreSQL\14`.
+  During the installation the path of the installation is requested, this can be the same as for PostgreSQL itself:<br> `C:\Program Files\PostgreSQL\14`.
 
   It also asks about setting up several environment variables, which should all be activated for the OHDM project.
 
