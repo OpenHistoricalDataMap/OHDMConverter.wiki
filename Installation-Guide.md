@@ -45,7 +45,7 @@ First we need the dbms itself, in this case we use PostgreSQL as the database ma
   * Stack Builder &rarr; This is used to install extensions for PostgreSQL.
   * Command Line Tools &rarr; We need this tool for the later setup of the database.
 
-  Next, we need to define a directory where the data will be stored by the server, (default): `C:\Program Files\PostgreSQL\14\data`<br>
+  Next, we need to define a directory where the data will be stored by the server,<br> (default): `C:\Program Files\PostgreSQL\14\data`<br>
   After that we have to assign a password for the superuser (postgres) of the database, i.e: `postgres`<br>
   We have to select the port number the server should listen on (default): `5432`<br>
   In addition, we can select the locale, but also leave it default.
