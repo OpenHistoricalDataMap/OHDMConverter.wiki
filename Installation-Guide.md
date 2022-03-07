@@ -333,9 +333,9 @@ In order to import an osm file into the OHDM database, several intermediate step
 
 <br><br>
 
-# 4. Next steps
+# 4. Perform first conversion
 
-Make sure that all components are in the same place/folder. If you have followed the instructions, you should have:
+Make sure that all components (see Chapter 3: _Preparation for the conversions_) are in the same place/folder. If you have followed the instructions, you should have:
 * one folder, like: `convert`
 * in the folder there are 4 files, like:
     * OHDMConverter_0_5_1.jar
