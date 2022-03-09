@@ -28,7 +28,7 @@ First we need the dbms itself, in this case we use PostgreSQL as the database ma
   * Name of the database: postgres
   * Name of the database owner: postgres
 
-  In addition you have to install [PostGIS](https://postgis.net/): `sudo apt-get install postgis`<br>
+  In addition you have to install [PostGIS](https://postgis.net/): `sudo apt-get install postgresql-14-postgis-3`<br>
   PostGIS is a spatial database extender for PostgreSQL object-relational database. It adds support for geographic objects allowing location queries to be run in SQL.
 
 </details>
@@ -117,17 +117,17 @@ It is advantageous to have a project-specific database. This ensures the correct
 
   install necessary extension:<br>
   * `CREATE EXTENSION hstore;` &larr; to store sets of key/value pairs within a single PostgreSQL value
-  * `CREATE EXTENSION postgis;` &larr; in order to create this extension, postgis had to be installed first.
+  * `CREATE EXTENSION postgis;` &larr; in order to create this extension, postgis had to be installed first.<br>
+  You can check if you have installed the necessary extension by typing `\dx
 
   During installation, a password is set for the database user (default: postgres), but this is not known. The OHDMConverter needs the password to connect to the database. For this reason, the password must be set manually.<br>
-  `ALTER USER [database_user] WITH PASSWORD '[database_user_password]';`
-
+  `ALTER USER [database_user] WITH PASSWORD '[database_user_password]';`<br>
   `ALTER USER postgres WITH PASSWORD 'my_password';`
 
   For the following conversion method, we need to create a schema in which the converted data is stored.<br>
   `CREATE SCHEMA inter;`
 
-  after that the SQL Shell can be closed by typing `exit`
+  after that the SQL Shell can be closed by typing `exit` or `CTRL+D`
 
 
 </details>
@@ -255,7 +255,7 @@ In order to import an osm file into the OHDM database, several intermediate step
   ## 3.4 OSM file
   An .osm-flie is required for the conversion. A very small .osm-file can be downloaded from the following link.<br> 
   https://api.openstreetmap.org/api/0.6/map?bbox=13.52157,52.45568,13.52936,52.45923 <br>
-  or with `wget https://api.openstreetmap.org/api/0.6/map?bbox=13.52157,52.45568,13.52936,52.45923`
+  or with `wget -O map.osm "https://api.openstreetmap.org/api/0.6/map?bbox=13.52157,52.45568,13.52936,52.45923"`
   This file contains the area of the HTW Berlin Campus Wilhelminenhof.
 
 
@@ -426,7 +426,7 @@ If the PostgreSQL database is running on a server, it should also be accessible 
 
 these files can be found at Database installation location i.e.:
 * **Windows**: `C:\Program Files\PostgreSQL\14\data`
-* **Linux**: `/var/lib/postgresql/14/main`
+* **Linux**: `/etc/postgresql/14/main`
 
 change in `postgresql.conf`
 | from | to |
@@ -522,21 +522,20 @@ It may happen that an error occurs during the conversion:<br>
 <summary>Ubuntu 20.04</summary>
 
 goto dircetory of PostGreSQL, for example: <br>
-`/var/lib/postgresql/14/main`<br>
+`/etc/postgresql/14/main`<br>
 
 open the file `postgresql.conf` and change the entry<br>
 `#password_encryption = scram-sha-256` to `password_encryption = md5`<br>
 
 open the file `pg_hba.conf` and change all entries in row 'METHOD' to `md5`
 
+after that you have to restart the postgresql server: <br>
+`systemctl restart postgresql@[postgresql_version_number]-[clustername].service`<br>
+`systemctl restart postgresql@14-main.service` &larr; to restart default PostgreSQL Server on your system
+
 open a SQL Shell like `sudo -iu postgres psql` <br>
 and change the password of the database user, i.e. <br>
 `ALTER USER postgres WITH PASSWORD 'my_password';`
-
-after that you have to restart the postgresql server: <br>
-`systemctl restart postgresql@[postgresql_version_number]-[clustername].service`
-
-`systemctl restart postgresql@14-main.service` &larr; to restart default PostgreSQL Server on your system
 
 </details>
 
@@ -551,14 +550,14 @@ open the file `postgresql.conf` and change the entry<br>
 
 open the file `pg_hba.conf` and change all entries in row 'METHOD' to `md5`
 
-open a SQL Shell press the Windows key &rarr; type sql shell &rarr; Open SQL Shell (psql) <br>
-and change the password of the database user, i.e. <br>
-`ALTER USER postgres WITH PASSWORD 'my_password';`
-
 after that you have to restart the postgresql server: <br>
 first find the `pg_ctl.exe` this executable file is in subfolder `\bin` of your installed PostgreSQL <br>
 i.e. `C:\Program Files\PostgreSQL\14\bin` <br>
 open a terminal in this folder and type `pg_ctl.exe -D C:\Program Files\PostgreSQL\14\data restart`
+
+open a SQL Shell press the Windows key &rarr; type sql shell &rarr; Open SQL Shell (psql) <br>
+and change the password of the database user, i.e. <br>
+`ALTER USER postgres WITH PASSWORD 'my_password';`
 
 </details>
 
