@@ -149,10 +149,11 @@ It is advantageous to have a project-specific database. This ensures the correct
   You can check if you have installed the necessary extension by typing `\dx`
 
   During installation, a password is set for the database user (default: postgres), but this is not known. The OHDMConverter needs the password to connect to the database. For this reason, the password must be set manually.<br>
-  `ALTER USER [database_user] WITH PASSWORD '[database_user_password]';`
+  `\password [database_user]`
   ```
-  ALTER USER postgres WITH PASSWORD 'my_password';
+  \password postgres
   ```
+  Enter a new password, e.g. `my_password` and enter it again.
 
   For the following conversion method, we need to create a schema in which the converted data is stored.<br>
   ```
