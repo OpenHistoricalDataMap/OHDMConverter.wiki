@@ -340,7 +340,7 @@ In order to import an osm file into the OHDM database, several intermediate step
 
   ## 3.1 OHDMConverter
   The OHDMConverter can be downloaded from the [releases](https://github.com/OpenHistoricalDataMap/OHDMConverter/releases). <br>
-  or direct with `https://github.com/OpenHistoricalDataMap/OHDMConverter/releases/download/v0.5.1/OHDMConverter_0_5_1.jar`
+  or direct with https://github.com/OpenHistoricalDataMap/OHDMConverter/releases/download/v0.5.1/OHDMConverter_0_5_1.jar
 
   > install at least Java 11 if necessary
   > - OpenJDK https://openjdk.java.net/
