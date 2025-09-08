@@ -1,3 +1,7 @@
+Up-to-date information on the postgres installation process can be found on the [postgres website](https://www.postgresql.org/download/)
+
+#todo - renew
+
 This guide is intended as an instruction for the installation of a PostgreSQL database management system and the use of the OHDMConverter. 
 The OHDMConverter serves as a tool to import geometric data in the form of osm files into the PostgreSQL database.
 In order to be able to use the OHDMConverter completely, several tools are required, the installation of which is shown in the following.
