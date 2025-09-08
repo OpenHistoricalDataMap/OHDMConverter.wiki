@@ -2,6 +2,8 @@ Up-to-date information on the postgres installation process can be found on the 
 
 install [pg-admin](https://www.pgadmin.org/download/pgadmin-4-apt/)
 
+install [PostGIS extension](https://postgis.net/documentation/getting_started/)
+
 #todo - renew
 
 This guide is intended as an instruction for the installation of a PostgreSQL database management system and the use of the OHDMConverter. 
