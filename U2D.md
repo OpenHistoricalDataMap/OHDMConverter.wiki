@@ -1,5 +1,19 @@
 # TODO
 
+# Order of update process
+This order only shows the current implementation and isn't finished.
+
+1. reset flags in IntermediateDB
+2. mark unchanged entities as _valid_ in IntermediateDB
+3. Remove unchanged entities from UpdateDB
+4. Mark removed entities as _deleted_ in IntermediateDB
+5. Mark entities with changed geometry as _geom_changed_ in IntermediateDB
+6. Remove deleted entities (nodes, ways, relations) and references (waynodes, relationmember etc.)
+7. Mark entities with changed object as _object_changed_ in IntermediateDB
+8. `(Extends validity of unchanged entities in OHDM) Not yet implemented`
+9. Distuingish between new and changed entities in updateDB
+10. `(Import changes into OHDM) Not yet implemented`
+
 # How to
 <details>
 <summary>Generate an automatic update</summary>
