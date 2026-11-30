@@ -1,18 +1,40 @@
 # TODO
 
 # Order of update process
-This order only shows the current implementation and isn't finished.
+The update process consists of two separate stages. The first stage updates
+IntermediateDB from UpdateDB. The second stage imports the resulting changes
+into OHDM and is not yet implemented.
 
-1. reset flags in IntermediateDB
-2. mark unchanged entities as _valid_ in IntermediateDB
-3. Remove unchanged entities from UpdateDB
-4. Mark removed entities as _deleted_ in IntermediateDB
-5. Mark entities with changed geometry as _geom_changed_ in IntermediateDB
-6. Remove deleted entities (nodes, ways, relations) and references (waynodes, relationmember etc.)
-7. Mark entities with changed object as _object_changed_ in IntermediateDB
-8. `(Extends validity of unchanged entities in OHDM) Not yet implemented`
-9. Distuingish between new and changed entities in updateDB
-10. `(Import changes into OHDM) Not yet implemented`
+### 1. Update UpdateDB into IntermediateDB (current implementation)
+
+1. Reset the entity status flags in IntermediateDB (`valid`,
+   `deleted`, `geom_changed` and `object_changed`).
+2. Mark unchanged entities as `valid` in IntermediateDB.
+3. Remove unchanged entities from UpdateDB.
+4. Mark entities missing from UpdateDB as `deleted = true` in IntermediateDB.
+5. Mark entities whose geometry changed, including entities affected by
+   changes to their members, as `geom_changed`.
+6. Keep removed or superseded `waynodes` and `relationmember` rows in
+   IntermediateDB and mark them `deleted = true`. Add current membership rows
+   as active entries (`deleted = false`).
+7. Mark entities whose object attributes changed with `object_changed = true`.
+8. Distinguish new entities from changed entities in UpdateDB.
+9. Synchronize changed data and memberships into IntermediateDB. Handling all
+   new entities in IntermediateDB is not yet fully implemented.
+
+### 2. Update OHDM from IntermediateDB and UpdateDB (not yet implemented)
+
+1. Set one update date for the entire process (automatically or via command-line).
+2. Identify the existing OHDM entries for each changed or deleted OSM entity, 
+   so that only the corresponding entries are updated.
+3. Extend the validity of unchanged OHDM entries.
+4. Close the previous OHDM entries for changed or deleted entities on the day
+   before the update date. Deleted entities do not receive a new entry.
+5. Import new and changed data starting on the update date. Current entries use
+   `9999-12-31` as their open-ended end date/valid_until.
+6. After a successful OHDM update, remove the IntermediateDB rows marked
+   `deleted = true` and record the update as complete.
+
 
 # How to
 <details>
