@@ -1,39 +1,63 @@
 # TODO
 
 # Order of update process
+
 The update process consists of two separate stages. The first stage updates
-IntermediateDB from UpdateDB. The second stage imports the resulting changes
-into OHDM and is not yet implemented.
+IntermediateDB from a complete current OSM snapshot imported into UpdateDB.
+After this stage, IntermediateDB represents the current OSM state. UpdateDB
+is no longer needed after the first stage. The second stage imports the
+resulting changes into OHDM and is not yet implemented.
 
 ### 1. Update UpdateDB into IntermediateDB (current implementation)
 
-1. Reset the entity status flags in IntermediateDB (`valid`,
-   `deleted`, `geom_changed` and `object_changed`).
-2. Mark unchanged entities as `valid` in IntermediateDB.
-3. Remove unchanged entities from UpdateDB.
-4. Mark entities missing from UpdateDB as `deleted = true` in IntermediateDB.
-5. Mark entities whose geometry changed, including entities affected by
-   changes to their members, as `geom_changed`.
-6. Keep removed or superseded `waynodes` and `relationmember` rows in
-   IntermediateDB and mark them `deleted = true`. Add current membership rows
-   as active entries (`deleted = false`).
+1. Reset the entity status flags in IntermediateDB (`valid`, `deleted`,
+   `geom_changed`, `object_changed` and `object_new`).
+2. Mark entities as `valid` when their OSM ID and timestamp match the
+   corresponding entry in UpdateDB. Matching timestamps are treated as
+   indicating unchanged entities.
+3. Mark entities absent from the complete current OSM snapshot in UpdateDB as
+   `deleted = true`. Keep their rows in IntermediateDB for later steps.
+4. Remove unchanged entities from UpdateDB.
+5. Mark entities whose geometry changed as `geom_changed`, including entities
+   affected by changed or deleted members and by changes in nested relations.
+6. Keep membership rows affected by deleted entities in IntermediateDB and mark
+   them `deleted = true`.
 7. Mark entities whose object attributes changed with `object_changed = true`.
 8. Distinguish new entities from changed entities in UpdateDB.
-9. Synchronize changed data and memberships into IntermediateDB. Handling all
-   new entities in IntermediateDB is not yet fully implemented.
+9. Copy changed entity data and timestamps into IntermediateDB, and insert new
+   nodes, ways and relations. New entities do not receive OHDM IDs until the
+   later OHDM import.
+10. For changed or new ways and relations, retain their old membership rows
+    with `deleted = true` and add their current membership rows with
+    `deleted = false`.
 
-### 2. Update OHDM from IntermediateDB and UpdateDB (not yet implemented)
+### 2. Update OHDM from IntermediateDB (planned, not yet implemented)
 
-1. Set one update date for the entire process (automatically or via command-line).
-2. Identify the existing OHDM entries for each changed or deleted OSM entity, 
-   so that only the corresponding entries are updated.
-3. Extend the validity of unchanged OHDM entries.
-4. Close the previous OHDM entries for changed or deleted entities on the day
-   before the update date. Deleted entities do not receive a new entry.
-5. Import new and changed data starting on the update date. Current entries use
-   `9999-12-31` as their open-ended end date/valid_until.
-6. After a successful OHDM update, remove the IntermediateDB rows marked
-   `deleted = true` and record the update as complete.
+1. Set one update date for the entire process (automatically at process start
+   or via command line).
+2. Use the existing OHDM IDs in IntermediateDB to locate the OHDM entries to
+   update.
+3. Leave unchanged OHDM links open, meaning setting their valid_until to a defined open-end value.
+4. Close old links for changed or deleted entities on the day before the
+   update date.
+5. Import new and changed data starting on the update date: nodes first, then
+   ways and relations, so referenced geometries and members are available.
+   A geometry-only change keeps the `geoobject` ID and creates a new geometry;
+   a name or classification change creates a new `geoobject` ID. Deleted
+   entities receive no new entry.
+6. After a successful OHDM update, remove IntermediateDB rows marked
+   `deleted = true` and record the update as complete. If the OHDM update fails,
+   retain those rows for reprocessing.
+
+**Assumptions and decisions**
+
+- `valid_until` is inclusive: an old version ends the day before the new
+  version starts, so the validity periods do not overlap.
+- `9999-12-31` means “valid indefinitely” and are supposed to be the end date for current
+  links.
+- The update date - not the individual OSM timestamp - sets `valid_since` for new
+  versions.
+
 
 
 # How to
