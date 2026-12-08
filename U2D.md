@@ -33,7 +33,7 @@ resulting changes into OHDM and is not yet implemented.
 
 ### 2. Update OHDM from IntermediateDB (planned, not yet implemented)
 
-1. Set one update date for the entire process (automatically at process start
+1. Set the update date to the date when the osm data was exported (automatically at process start
    or via command line).
 2. Use the existing OHDM IDs in IntermediateDB to locate the OHDM entries to
    update.
@@ -53,10 +53,7 @@ resulting changes into OHDM and is not yet implemented.
 
 - `valid_until` is inclusive: an old version ends the day before the new
   version starts, so the validity periods do not overlap.
-- `9999-12-31` means “valid indefinitely” and are supposed to be the end date for current
-  links.
-- The update date - not the individual OSM timestamp - sets `valid_since` for new
-  versions.
+- When a new update starts `valid_until` should be set to the date when the osm data was exported.
 
 
 
@@ -195,5 +192,19 @@ and add at the end of the file
 **TODO**
 
 </details>
+
+</details>
+
+# Problems
+
+<details>
+
+<summary>How to deal with problems in the update process?</summary>
+There is a possibility that the update process between UpdateDB and IntermediateDB or from IntermediateDB to OHDM could fail.
+Considering that the time needed to update the OHDM database is probably a lot, the probability for an interruption of the process rises.
+
+Current solutions to the problem could be:
+- Packing the operations of Update -> Intermediate and Intermediate -> OHDM into a transaction. The update process would need to start again from the start of the transaction.
+- Finding out the point of interruption and starting the update process after the last successful operation again
 
 </details>
