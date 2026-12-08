@@ -200,11 +200,25 @@ and add at the end of the file
 <details>
 
 <summary>How to deal with problems in the update process?</summary>
+
 There is a possibility that the update process between UpdateDB and IntermediateDB or from IntermediateDB to OHDM could fail.
 Considering that the time needed to update the OHDM database is probably a lot, the probability for an interruption of the process rises.
 
 Current solutions to the problem could be:
 - Packing the operations of Update -> Intermediate and Intermediate -> OHDM into a transaction. The update process would need to start again from the start of the transaction.
 - Finding out the point of interruption and starting the update process after the last successful operation again
+
+</details>
+
+<details>
+<summary>dummy-ohdm-objects</summary>
+
+In the `OHDMImporter.java`-Class we assign nameless OSM-Elements a dummy OHDM-Object. A dummy OHDM-Object always consists of an OHDM-ID of *1*. As we are relying on the OHDM-ID for OHDM-related access and manipulation in the Intermediate -> OHDM Import, this could lead to propagating problems. For instance, deleting a nameless OSM-Element based on its ID would lead to a removal of every nameless OSM-Element in the same table.
+
+Possible solutions to the shared dummy-ID problem include:
+
+- **Exclude unnamed entities from the import.** Set `namedEntitiesOnly` to `true` and ensure that unnamed entities with a class ID are also skipped.
+- **Assign each unnamed entity a unique OHDM object ID.** This avoids sharing the dummy ID, but gives every unnamed OSM entity its own OHDM object identity, which may imply semantics that the entity does not have.
+- **Keep the shared dummy object and store OSM provenance for each link.** Record the OSM entity type and ID on each `geoobject_geometry` link, or in a separate mapping table.
 
 </details>
