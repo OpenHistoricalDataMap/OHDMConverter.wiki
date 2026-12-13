@@ -31,25 +31,15 @@ resulting changes into OHDM and is not yet implemented.
     with `deleted = true` and add their current membership rows with
     `deleted = false`.
 
-### 2. Update OHDM from IntermediateDB (planned, not yet implemented)
+### 2. Update OHDM from IntermediateDB (partially implemented)
 
-1. Set the update date to the date when the osm data was exported (automatically at process start
-   or via command line).
-2. Use the existing OHDM IDs in IntermediateDB to locate the OHDM entries to
-   update.
-3. Leave unchanged OHDM links open, meaning setting their valid_until to a defined open-end value.
-4. Close old links for changed or deleted entities on the day before the
-   update date.
-5. Import new and changed data starting on the update date: nodes first, then
-   ways and relations, so referenced geometries and members are available.
-   A geometry-only change keeps the `geoobject` ID and creates a new geometry;
-   a name or classification change creates a new `geoobject` ID. Deleted
-   entities receive no new entry.
-6. After a successful OHDM update, remove IntermediateDB rows marked
-   `deleted = true` and record the update as complete. If the OHDM update fails,
-   retain those rows for reprocessing.
+1. Require the OSM snapshot export date as a command-line parameter (`yyyy-MM-dd`).
+2. For entities marked unchanged, extend matching `geoobject_geometry` links’ `valid_until` to the snapshot date.
+3. Import entities marked new, in node → way → relation order. New links use the snapshot date for `valid_until`.
+4. Import entities whos object and/or geometry changed.
+5. Remove deleted IntermediateDB rows and record a successful update. Import errors can be logged and processing can continue, so the update does not yet provide a reliable success status for safe cleanup.
 
-**Assumptions and decisions**
+**Assumptions/decisions**
 
 - `valid_until` is inclusive: an old version ends the day before the new
   version starts, so the validity periods do not overlap.
@@ -220,5 +210,30 @@ Possible solutions to the shared dummy-ID problem include:
 - **Exclude unnamed entities from the import.** Set `namedEntitiesOnly` to `true` and ensure that unnamed entities with a class ID are also skipped.
 - **Assign each unnamed entity a unique OHDM object ID.** This avoids sharing the dummy ID, but gives every unnamed OSM entity its own OHDM object identity, which may imply semantics that the entity does not have.
 - **Keep the shared dummy object and store OSM provenance for each link.** Record the OSM entity type and ID on each `geoobject_geometry` link, or in a separate mapping table.
+
+</details>
+
+<details>
+<summary>osm-content-not-persisted</summary>
+
+The importer currently does not persist the OSM-content-field to OHDM. `OHDMImporter.addContentAndURL()` reads the `description` tag, but the content insert is commented out and URL handling is not implemented. Therefore, there are no OSM-derived `content` or `geoobject_content` records to update.
+
+</details>
+
+<details>
+<summary>external-manipulation-of-ohdm-database</summary>
+
+The assumption that the last changes to the OHDM database occurred during the last import is incorrect:
+
+* External users can also make changes to the OHDM database. A comparison between Intermediate and OHDM would therefore be necessary, to identify changes since the last import.
+
+</details>
+
+<details>
+<summary>valid-flag-uncertainty</summary>
+
+The `valid` flag currently only indicates that the OSM element still **exists** and the OSM **timestamp has not changed**.
+
+It is unclear whether the object has changed since then without the timestamp changing.
 
 </details>
